@@ -29,3 +29,5 @@ jobs:
       - run: node r-trit/test.cjs
       - run: node --check r-trit/studio/studio.mjs
       - run: node r-trit/bridge.cjs 11
+
+      - run: node r-trit/smoke.cjs

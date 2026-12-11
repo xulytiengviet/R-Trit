@@ -27,3 +27,6 @@ Build WebR using upstream instructions or provision a trusted complete WebR rele
 
 ## Acceptance gates
 Public CI: native base R self-test, JSON bridge smoke and JS syntax; matrix Windows/macOS/Linux. Private converter test must be run with authorized local dependency. Before stable tag: browser E2E on self-hosted runtime, real B27/KiFa CLI integration, dataset audit, held-out LLM/LLS evaluation, version-lock package/runtime, memory/latency measurements, license review. No claimed stable certification or speed advantage. R floating point parity uses algorithm-specific tolerance, not bit-for-bit across platforms.
+
+## Paired LLM/LLS evaluation
+Export each model's CQN prediction into JSONL (`id`, `reference`, `baseline`, `candidate`), one unique ID per held-out example. Run `Rscript r-trit/model-eval.R r-trit/fixtures/predictions.jsonl`. Reports micro SER/CER, exact match and fixed-seed paired bootstrap CI on delta. Replace the synthetic fixture with licensed document-disjoint test predictions; this evaluator does not run model inference or verify split integrity. Record model/tokenizer revision and dataset manifest outside the predictions file. Use document-level resampling for correlated records.
