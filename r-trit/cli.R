@@ -1,0 +1,8 @@
+args <- commandArgs(FALSE)
+f <- sub("^--file=","",grep("^--file=",args,value=TRUE)[1])
+source(file.path(dirname(normalizePath(f)),"core.R"),encoding="UTF-8")
+if(!requireNamespace("jsonlite",quietly=TRUE)) stop("Install jsonlite")
+p<-jsonlite::fromJSON(paste(readLines(file("stdin"),warn=FALSE,encoding="UTF-8"),collapse="\n"))
+r<-rt_case(p$id,p$text,p$encoded,p$decoded,p$candidates,p$converted)
+out<-list(schema="r-trit.result/1",version="1.0.0-rc.1",id=p$id,input=p$text,converter_sha256=p$converter_sha256,backend=R.version.string,result=r)
+cat(jsonlite::toJSON(out,auto_unbox=TRUE,digits=15,na="null",null="null"))
