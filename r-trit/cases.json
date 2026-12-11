@@ -1,0 +1,182 @@
+[
+  {
+    "id": 1,
+    "title": "Đếm âm tiết gần đúng",
+    "input": "tôi yêu tiếng Việt",
+    "converter": false
+  },
+  {
+    "id": 2,
+    "title": "Tần suất tiếng Việt",
+    "input": "tôi học tiếng Việt tôi học toán",
+    "converter": false
+  },
+  {
+    "id": 3,
+    "title": "Độ đa dạng từ vựng",
+    "input": "tôi học tôi yêu tiếng Việt",
+    "converter": false
+  },
+  {
+    "id": 4,
+    "title": "Bigram",
+    "input": "tôi yêu tiếng Việt",
+    "converter": false
+  },
+  {
+    "id": 5,
+    "title": "Trigram",
+    "input": "tôi học tiếng Việt mỗi ngày",
+    "converter": false
+  },
+  {
+    "id": 6,
+    "title": "Chuyển đổi CVNSS4.0",
+    "input": "tôi yêu tiếng việt",
+    "converter": true
+  },
+  {
+    "id": 7,
+    "title": "So sánh byte CQN/CVNSS",
+    "input": "tôi yêu tiếng việt",
+    "converter": true
+  },
+  {
+    "id": 8,
+    "title": "Mơ hồ mã ngược",
+    "input": "sẽ",
+    "converter": true
+  },
+  {
+    "id": 9,
+    "title": "Base27/trit 27 trạng thái",
+    "input": "",
+    "converter": false
+  },
+  {
+    "id": 10,
+    "title": "CRT108 108 trạng thái",
+    "input": "",
+    "converter": false
+  },
+  {
+    "id": 11,
+    "title": "Entropy âm tiết",
+    "input": "tôi học tôi yêu tiếng Việt",
+    "converter": false
+  },
+  {
+    "id": 12,
+    "title": "Entropy ký tự CVNSS",
+    "input": "tôi yêu tiếng việt",
+    "converter": true
+  },
+  {
+    "id": 13,
+    "title": "Tích vô hướng và ma trận Trit",
+    "input": "",
+    "converter": false
+  },
+  {
+    "id": 14,
+    "title": "Lượng tử hóa trọng số Trit",
+    "input": "",
+    "converter": false
+  },
+  {
+    "id": 15,
+    "title": "Ma trận Markov tiếng Việt",
+    "input": "",
+    "converter": false
+  },
+  {
+    "id": 16,
+    "title": "Dự đoán âm tiết kế tiếp",
+    "input": "tôi",
+    "converter": false
+  },
+  {
+    "id": 17,
+    "title": "Viterbi khôi phục chuỗi nhiễu",
+    "input": "",
+    "converter": false
+  },
+  {
+    "id": 18,
+    "title": "Perplexity mô hình n-gram",
+    "input": "",
+    "converter": false
+  },
+  {
+    "id": 19,
+    "title": "Tương đồng câu",
+    "input": "em yêu tiếng việt",
+    "converter": false
+  },
+  {
+    "id": 20,
+    "title": "Độ phủ và OOV",
+    "input": "tôi học robotics",
+    "converter": false
+  },
+  {
+    "id": 21,
+    "title": "SER lỗi âm tiết",
+    "input": "tôi yêu việt",
+    "converter": false
+  },
+  {
+    "id": 22,
+    "title": "CER lỗi ký tự",
+    "input": "tôi yeu tiếng việt",
+    "converter": false
+  },
+  {
+    "id": 23,
+    "title": "F1 phân loại nhãn",
+    "input": "",
+    "converter": false
+  },
+  {
+    "id": 24,
+    "title": "Softmax và cross entropy",
+    "input": "",
+    "converter": false
+  },
+  {
+    "id": 25,
+    "title": "Truy xuất tài liệu cho RAG",
+    "input": "học toán",
+    "converter": false
+  },
+  {
+    "id": 26,
+    "title": "Brier và calibration",
+    "input": "",
+    "converter": false
+  },
+  {
+    "id": 27,
+    "title": "Hồi quy số mẫu xây dựng",
+    "input": "",
+    "converter": false
+  },
+  {
+    "id": 28,
+    "title": "Khoảng tin cậy 95%",
+    "input": "",
+    "converter": false
+  },
+  {
+    "id": 29,
+    "title": "Kiểm định độc lập chi-square",
+    "input": "",
+    "converter": false
+  },
+  {
+    "id": 30,
+    "title": "So sánh độ trễ LLM/LLS (giả lập)",
+    "input": "",
+    "converter": false
+  }
+]

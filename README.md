@@ -83,3 +83,8 @@ At the time of writing the version of R used as the base for webR does not build
 ### Using Dragonegg (Optional)
 
 If you intend to build webR using Dragonegg to handle Fortran sources, older versions of the `gcc`/`gfortran` toolchain are required than what is provided by modern operating system repositories. The docker file `tools/dragonegg/Dockerfile` can be used to setup the required C/C++/Fortran toolchain and development environment for compiling webR with Dragonegg.
+
+
+## R-Trit — Vietnamese Scientific Computing v1.0 RC
+
+[30 Vietnamese R labs, Native JSON bridge, WebR Studio, B27/KiFa integrations and LLM/LLS evaluation](r-trit/README.md). Additive layer; upstream WebR remains intact. Private CVNSS4.0 converter is not distributed. Stable release requires acceptance gates in the linked documentation.
