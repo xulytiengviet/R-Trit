@@ -2,6 +2,12 @@
 
 **Long Ngo** · [Mở lớp thực hành](https://xulytiengviet.github.io/R-Trit/) · [Tải PDF](https://xulytiengviet.github.io/R-Trit/r-trit/hoc/100-bai.pdf) · [Tải tệp R](https://xulytiengviet.github.io/R-Trit/r-trit/hoc/100-bai.R) · [Studio](https://xulytiengviet.github.io/R-Trit/r-trit/studio/)
 
+## Ngôn ngữ V và R-Trit
+
+**R + Vlang + CVNSS4.0 + Base27** · [Xem đặc tả và chạy ví dụ](https://xulytiengviet.github.io/ngonnguV/dac-ta.html) · [Thử cùng bài 040 bằng V](https://xulytiengviet.github.io/ngonnguV/#bai-040) · [Cài lõi Vlang và kiểm tra kết quả](vlang/README.md)
+
+Mỗi bài R có một bài V cùng số. V dùng cú pháp CVNSS4.0 và biên dịch sang R. Bản Linux có thể chọn Vlang cho trit, đếm ID, RMS và khoảng cách sửa theo lô. Sinh viên vẫn học được toàn bộ 100 bài với R hoặc WebR.
+
 ## Lộ trình học
 
 | Chương | Bài | Bài tập trọng tâm | Mã nguồn đối chiếu |

@@ -225,3 +225,5 @@ dialog pre{background:var(--paper);padding:12px;border-radius:8px;font-size:13px
  .grid{display:block;margin:0;width:100%}
  main{padding:0;border:none}
 }
+
+.v-track{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;color:#f6d6a2;font-size:14px;font-weight:650;text-decoration:none}.v-track span{color:#d2e5e1;font-size:12px;font-weight:480}.v-track:hover{text-decoration:underline}

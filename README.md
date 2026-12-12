@@ -2,6 +2,12 @@
 
 **Long Ngo** · [Mở giáo trình](https://xulytiengviet.github.io/R-Trit/) · [PDF 100 trang](https://xulytiengviet.github.io/R-Trit/r-trit/hoc/100-bai.pdf) · [Mã R trọn bộ](r-trit/hoc/100-bai.R) · [Studio CVNSS4.0](https://xulytiengviet.github.io/R-Trit/r-trit/studio/)
 
+## Ngôn ngữ V và R-Trit
+
+**R + Vlang + CVNSS4.0 + Base27** · [Xem đặc tả và chạy ví dụ](https://xulytiengviet.github.io/ngonnguV/dac-ta.html) · [Thử cùng bài 040 bằng V](https://xulytiengviet.github.io/ngonnguV/#bai-040) · [Cài lõi Vlang và kiểm tra kết quả](r-trit/vlang/README.md)
+
+Mỗi bài R có một bài V cùng số. V dùng cú pháp CVNSS4.0 và biên dịch sang R. Bản Linux có thể chọn Vlang cho trit, đếm ID, RMS và khoảng cách sửa theo lô. Sinh viên vẫn học được toàn bộ 100 bài với R hoặc WebR.
+
 Mỗi bài gồm đề bài, lời giải từng bước, mã R độc lập, điều kiện tự kiểm tra, kết quả mẫu, giải thích và câu tự luyện. Thử [tách từ mơ hồ](https://xulytiengviet.github.io/R-Trit/#bai-044), [huấn luyện Skip-gram](https://xulytiengviet.github.io/R-Trit/#bai-068) hoặc [nghe tín hiệu sau lượng tử hóa trit](https://xulytiengviet.github.io/R-Trit/#bai-076).
 
 Dùng R từ 4.5 với UTF-8, không cần cài gói ngoài để học 100 bài. Sau khi tải tệp, mở thư mục chứa tệp và chạy trong R.

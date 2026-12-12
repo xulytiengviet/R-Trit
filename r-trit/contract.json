@@ -1,6 +1,7 @@
 {
   "schema": "r-trit/1",
-  "version": "1.1.0-rc.1",
+  "version": "1.2.0",
+  "runtime": {"contract":"vlang/abi.json","default":"R","optional":"R+Vlang","language":"https://github.com/xulytiengviet/ngonnguV"},
   "converter": {
     "sha256": "8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708",
     "redistribution": false

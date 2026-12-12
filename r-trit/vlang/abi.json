@@ -1,0 +1,19 @@
+{
+  "schema": "r-trit.vlang/1",
+  "architecture": ["R", "Vlang", "CVNSS4.0", "Base27"],
+  "language": "https://github.com/xulytiengviet/ngonnguV",
+  "converter_sha256": "8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708",
+  "teaching_alphabet": "abcdefghijklmnopqrstuvwxyz ",
+  "trit_weights": [9, 3, 1],
+  "trit_values": [-1, 0, 1],
+  "native": {
+    "target": "Linux x86_64",
+    "compiler": "V 0.5.3 c53fad0",
+    "interface": "registered R .Call",
+    "integer": "i32",
+    "number": "f64",
+    "layout": "column-major",
+    "routines": {"abi": 0, "trits": 1, "counts": 2, "rms": 1, "edit": 2}
+  },
+  "portable": ["R", "WebR"]
+}

@@ -110,6 +110,7 @@ function references(item) {
   const refs=[[item.repo,'https://github.com/xulytiengviet/'+item.repo]];
   const base='https://github.com/keon/awesome-nlp';
   const id=item.id;
+  refs.unshift(['Bài '+pad(id)+' bằng ngôn ngữ V','https://xulytiengviet.github.io/ngonnguV/#bai-'+pad(id)]);
   let note='Ví dụ minh họa bằng dữ liệu nhỏ. Dùng tài liệu liên kết để mở rộng bài.';
   if([6,7,8,12,34,36,37,40,82,83,94,98,100].includes(id)){
     refs.push(['Công thức CVNSS4.0','https://chuvietnhanh.sourceforge.net/TomGonCongThucCVNSS.htm']);

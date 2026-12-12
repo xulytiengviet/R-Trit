@@ -1,2 +1,5 @@
 studio/runtime/
 *.local.js
+
+vlang/*.so
+vlang/*.o

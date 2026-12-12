@@ -8,6 +8,8 @@ const r=spawnSync(process.env.RSCRIPT||'Rscript',['--vanilla',path.join(__dirnam
 assert.equal(r.status,0,r.stderr);const e=JSON.parse(r.stdout);assert.equal(e.records,4);assert.ok(e.syllable_error.baseline>0);assert.equal(e.syllable_error.candidate,0);assert.equal(e.character_error.candidate,0);
 console.log('Native public demo and paired evaluation smoke passed');
 for (const [exe,args] of [
+ [process.execPath,["r-trit/session.test.cjs"]],
+ [process.env.RSCRIPT||"Rscript",["--vanilla","r-trit/vlang/check.R"]],
  [process.execPath,['r-trit/hoc/check.mjs']],
  [process.env.RSCRIPT||'Rscript',['--vanilla','r-trit/hoc/check.R']]
 ]) {

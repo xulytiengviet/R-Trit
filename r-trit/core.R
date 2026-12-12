@@ -1,4 +1,71 @@
-# R-Trit v1.0 candidate: base R, no external package required for algorithms.
+# R-Trit · shared runtime for R and ngonnguV. GPL-3.0-or-later.
+# Native activation is explicit. Ordinary source() and WebR use portable R.
+.rt <- new.env(parent=emptyenv())
+.rt$lut <- local({
+  d <- as.double(0:26)
+  cbind(d%/%9-1, d%%9%/%3-1, d%%3-1)
+})
+rt_backend <- function() if(is.null(.rt$api)) "R" else "R+Vlang"
+rt_use_vlang <- function(path=NULL) {
+  if(is.null(path)) { .rt$api <- NULL; return(invisible(rt_backend())) }
+  # Only call with a trusted binary built locally. R owns all output buffers.
+  dll <- dyn.load(normalizePath(path,mustWork=TRUE),local=TRUE,now=TRUE)
+  api <- getDLLRegisteredRoutines(dll)$.Call
+  spec <- c(abi=0L,trits=1L,counts=2L,rms=1L,edit=2L)
+  if(!all(names(spec) %in% names(api)) ||
+     !all(vapply(api[names(spec)],function(x)x$numParameters,0L)==spec) ||
+     !identical(.Call(api$abi),1L)) stop("R-Trit ABI 1 required")
+  .rt$api <- api
+  invisible(rt_backend())
+}
+.rt_int <- function(x,lo,hi) {
+  if(is.integer(x) && !is.object(x)) {
+    if(length(x) && !isTRUE(min(x)>=lo && max(x)<=hi)) stop("Invalid integer or out of range")
+    return(as.integer(x))
+  }
+  if(!is.numeric(x) || anyNA(x) || any(!is.finite(x)) ||
+     any(x<lo | x>hi) || any(x!=trunc(x))) stop("Invalid integer or out of range")
+  as.integer(x)
+}
+# Teaching alphabet from labs 040/100, distinct from compressed file formats.
+b27_digits <- function(code) {
+  stopifnot(is.character(code),length(code)==1L,!is.na(code))
+  d <- match(utf8ToInt(enc2utf8(code)),c(97:122,32L))-1L
+  if(anyNA(d)) stop("Base27 requires a-z or one ASCII space per digit")
+  d
+}
+b27_text <- function(d) intToUtf8(c(97:122,32L)[.rt_int(d,0,26)+1L])
+digits_trit <- function(d) {
+  if(!is.null(.rt$api) && is.integer(d) && !is.object(d)) return(.Call(.rt$api$trits,d))
+  ids <- .rt_int(d,0,26)
+  if(!is.null(.rt$api)) return(.Call(.rt$api$trits,ids))
+  .rt$lut[ids+1L,,drop=FALSE]
+}
+rt_counts <- function(x,k) {
+  stopifnot(length(k)==1L)
+  k <- .rt_int(k,0,10000000)
+  if(k>0 && !is.null(.rt$api) && is.integer(x) && !is.object(x)) return(.Call(.rt$api$counts,x,k))
+  ids <- .rt_int(x,1,k)
+  if(k==0L) return(integer())
+  if(!is.null(.rt$api)) return(.Call(.rt$api$counts,ids,k))
+  tabulate(ids,nbins=k)
+}
+rt_rms <- function(frames) {
+  stopifnot(is.matrix(frames),is.numeric(frames),all(dim(frames)>0L))
+  if(!is.double(frames)) storage.mode(frames) <- "double"
+  if(!is.null(.rt$api)) return(.Call(.rt$api$rms,frames))
+  stopifnot(all(is.finite(frames)))
+  unname(sqrt(colMeans(frames*frames)))
+}
+# Each column is a pair. Sequence lengths may differ between a and b.
+rt_rates <- function(a,b) {
+  stopifnot(is.matrix(a),is.matrix(b),ncol(a)==ncol(b),all(c(dim(a),dim(b))>0),
+            as.double(nrow(a))*nrow(b)*ncol(a)<=5e7)
+  x <- matrix(.rt_int(a,0,.Machine$integer.max),nrow(a))
+  y <- matrix(.rt_int(b,0,.Machine$integer.max),nrow(b))
+  if(!is.null(.rt$api)) return(.Call(.rt$api$edit,x,y))
+  vapply(seq_len(ncol(x)),function(i) .rt_edit(x[,i],y[,i]),0.0)
+}
 tokens <- function(x) {
   x <- tolower(enc2utf8(x))
   m <- gregexpr("[\\p{L}\\p{M}]+", x, perl=TRUE)
@@ -8,10 +75,6 @@ entropy <- function(x) {
   if (!length(x)) return(0)
   p <- as.numeric(prop.table(table(x)))
   -sum(p*log2(p))
-}
-digits_trit <- function(d) {
-  stopifnot(is.numeric(d), all(is.finite(d)), all(d==trunc(d)), all(d>=0 & d<=26))
-  cbind(d%/%9-1, d%%9%/%3-1, d%%3-1)
 }
 trit_digits <- function(m) {
   stopifnot(is.matrix(m), ncol(m)==3L, all(m %in% -1:1))
@@ -28,7 +91,7 @@ cosine <- function(a,b) {
   v <- union(a,b); x <- as.numeric(table(factor(a,levels=v))); y <- as.numeric(table(factor(b,levels=v)))
   den <- sqrt(sum(x*x)*sum(y*y)); if(den==0) return(0); sum(x*y)/den
 }
-edit_rate <- function(ref,hyp) {
+.rt_edit <- function(ref,hyp) {
   # Levenshtein over tokens, not characters.
   if(!length(ref)) return(if(!length(hyp)) 0 else NA_real_)
   prev <- 0:length(hyp)
@@ -38,6 +101,14 @@ edit_rate <- function(ref,hyp) {
     prev<-cur
   }
   tail(prev,1)/length(ref)
+}
+edit_rate <- function(ref,hyp) {
+  # Preserve R comparison and missing-value semantics outside the text fast path.
+  if(is.null(.rt$api) || !length(ref) || !length(hyp) ||
+     !is.character(ref) || !is.character(hyp) || anyNA(ref) || anyNA(hyp) ||
+     as.double(length(ref))*length(hyp)>5e7) return(.rt_edit(ref,hyp))
+  vocab <- unique(c(ref,hyp))
+  rt_rates(matrix(match(ref,vocab)),matrix(match(hyp,vocab)))[[1L]]
 }
 softmax <- function(x) { z<-exp(x-max(x)); z/sum(z) }
 markov <- function(docs, alpha=1) {
@@ -62,6 +133,7 @@ f1 <- function(ref,pred) {
   if(2*tp+fp+fn==0) return(0)
   2*tp/(2*tp+fp+fn)
 }
+# END SHARED R-TRIT
 docs <- c("tôi yêu tiếng việt","tôi học tiếng việt","tôi học toán","em yêu tiếng việt","em học toán","đọc sách tiếng việt")
 # These are synthetic teaching examples, never claimed as GOLD or held-out model results.
 rt_case <- function(id,text="",encoded="",decoded="",candidates=character(),converted=FALSE) {
