@@ -262,7 +262,11 @@ function printBook(items) {
       make('pre',item.code),make('h3','Kết quả mẫu · R 4.5.0'),make('pre',answers[item.id-1].trimEnd()),
       make('p',item.note),make('h3','Tự luyện'),make('p',item.exercise));
     const link=make('a','Long Ngo · R-Trit  /  xulytiengviet/'+item.repo+'  /  Bài '+pad(item.id)+' trên web');
-    link.href='https://xulytiengviet.github.io/R-Trit/'+slug(item.id);
+    // Chromium drops same-document hash links on paper when the live editor is hidden.
+    const target=new URL('https://xulytiengviet.github.io/R-Trit/');
+    if(target.origin===location.origin && !location.search) target.search='?from=print';
+    target.hash=slug(item.id);
+    link.href=target.href;
     page.append(link);
     return page;
   });

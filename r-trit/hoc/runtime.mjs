@@ -4,7 +4,10 @@ export async function startR(preferLocal=false) {
   const offline = new URLSearchParams(location.search).has('local');
   let baseUrl = 'https://webr.r-wasm.org/v0.6.0/';
   if (offline) baseUrl = local;
-  else if (preferLocal && (await fetch(local+'webr.mjs',{method:'HEAD'})).ok) baseUrl = local;
+  else if (preferLocal && location.hostname!=='xulytiengviet.github.io') {
+    const available=await fetch(local+'webr.mjs',{method:'HEAD'}).catch(()=>null);
+    if (available?.ok) baseUrl=local;
+  }
   const { WebR, ChannelType } = await import(baseUrl+'webr.mjs');
   const runtime = new WebR({baseUrl,channelType:ChannelType.PostMessage});
   try {
