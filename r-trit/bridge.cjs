@@ -9,8 +9,10 @@ function converter(file=process.env.CVNSS_CONVERTER){
  const c=require(p); if(!c.selfTest().ok)throw Error('Converter self-test failed'); return c;
 }
 function prepare(id,text,c){
- if(!Number.isInteger(id)||id<1||id>30||typeof text!=='string'||Buffer.byteLength(text)>8192||text.includes('\0'))throw Error('Invalid request');
- const item=cases[id-1]; let encoded='',decoded='',candidates=[];
+ if(!Number.isInteger(id)||id<1||id>cases.length||typeof text!=='string'||Buffer.byteLength(text)>8192||text.includes('\0'))throw Error('Invalid request');
+ const item=cases[id-1];
+ if(item.fixed && text!=='') throw Error('Bài mẫu cố định dùng text rỗng. Sửa mã trong giáo trình để thay dữ liệu.');
+ let encoded='',decoded='',candidates=[];
  if(item.converter){
   if(!c)throw Error('Missing converter');
   encoded=c.fromCqn(text).cvss; decoded=c.fromCvss(encoded).cqn;

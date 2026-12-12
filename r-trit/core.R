@@ -65,8 +65,13 @@ f1 <- function(ref,pred) {
 docs <- c("tôi yêu tiếng việt","tôi học tiếng việt","tôi học toán","em yêu tiếng việt","em học toán","đọc sách tiếng việt")
 # These are synthetic teaching examples, never claimed as GOLD or held-out model results.
 rt_case <- function(id,text="",encoded="",decoded="",candidates=character(),converted=FALSE) {
-  stopifnot(length(id)==1L,is.finite(id),id==trunc(id),id>=1,id<=30,
+  stopifnot(length(id)==1L,is.finite(id),id==trunc(id),id>=1,id<=100,
     is.character(text),length(text)==1L,nchar(text,type="bytes")<=8192)
+  if (id > 30) {
+    if (nzchar(text)) stop("Bài mẫu cố định dùng text rỗng")
+    if (!exists("rt_lab",mode="function")) stop("Cần nạp r-trit/hoc/100-bai.R")
+    return(list(answer=rt_lab(id)))
+  }
   x<-tokens(text); cv<-tokens(encoded)
   a<-c(1,0,-1,1); b<-c(-1,1,0,1)
   A<-matrix(c(.8,.1,.1,.1,.8,.1,.1,.1,.8),3,byrow=TRUE)
@@ -99,7 +104,7 @@ rt_case <- function(id,text="",encoded="",decoded="",candidates=character(),conv
     {p<-softmax(c(2,1,-1));list(labels=c("học","yêu","đọc"),probability=p,cross_entropy=-log(p[1]))},
     {scores<-vapply(docs,function(d)cosine(x,tokens(d)),0.0);i<-order(-scores,seq_along(scores));list(documents=docs[i],scores=scores[i])},
     {p<-c(.9,.8,.3,.1);y<-c(1,0,1,0);list(brier=mean((p-y)^2),accuracy=mean((p>=.5)==y))},
-    {y<-c(12,15,18,21);fit<-lm(y~I(1:4));list(coefficients=unname(coef(fit)),prediction_at_5=unname(coef(fit)[1]+5*coef(fit)[2]),r_squared=summary(fit)$r.squared)},
+    {y<-c(12,15,18,21);fit<-lm(y~I(1:4));list(coefficients=unname(coef(fit)),prediction_at_5=unname(coef(fit)[1]+5*coef(fit)[2]),r_squared=1-sum(resid(fit)^2)/sum((y-mean(y))^2))},
     {v<-c(20,22,21,19,23,25);list(mean=mean(v),sd=sd(v),ci95=unname(t.test(v)$conf.int))},
     {q<-matrix(c(20,5,8,17),2,byrow=TRUE);z<-chisq.test(q,correct=FALSE);list(chi_square=unname(z$statistic),p_value=z$p.value)},
     {v<-c(12,14,13,16,15); w<-c(10,11,11,13,12); list(baseline_ms=median(v),candidate_ms=median(w),speedup=median(v)/median(w),note="Synthetic latency, not measured benchmark")}

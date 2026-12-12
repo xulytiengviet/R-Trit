@@ -1,1 +1,33 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>R-Trit Studio</title><style>body{font:16px system-ui;background:#111;color:#eee;max-width:900px;margin:30px auto;padding:0 16px}h1{color:#f4c443}label{display:block;margin:16px 0 6px}select,textarea,button,input{font:inherit;max-width:100%;background:#222;color:#eee;border:1px solid #777;padding:10px}textarea{width:95%;height:100px}button{cursor:pointer}button:disabled{opacity:.5}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#1c1c1c;padding:16px}a{color:#9dc8ff}</style><h1>R-Trit Studio / 1.0 RC</h1><p>R thật qua WebAssembly · CVNSS4.0 · Base27 · Trit</p><p>Long Ngo · Dữ liệu mẫu giáo dục, không phải kết quả huấn luyện LLM.</p><label for="converter">Converter riêng tư (chọn file đúng SHA-256, không upload)</label><input type="file" id="converter" accept=".js"><p id="status" role="status">Chưa khởi tạo R</p><label for="case">Bài toán tiếng Việt</label><select id="case"></select><label for="input">Dữ liệu</label><textarea id="input"></textarea><p><button id="run" disabled>Chạy bằng R</button> <button id="save" disabled>Xuất JSON</button></p><pre id="out" aria-live="polite"></pre><p><a href="../README.md">Tài liệu kỹ thuật</a></p><script type="module" src="studio.mjs"></script></html>
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio CVNSS4.0 · R-Trit</title>
+<link rel="stylesheet" href="../hoc/style.css">
+<style>
+body {max-width:880px;margin:32px auto;padding:0 18px}
+main{background:white;border:1px solid var(--line);padding:clamp(16px,4vw,40px);border-radius:14px}
+label{display:block;margin:18px 0 6px;font-weight:600}
+select,textarea,input{width:100%;padding:12px;font:inherit;border-radius:8px;border:1px solid #bcc8cd}
+textarea{height:110px}
+#out{background:var(--ink);color:white;padding:20px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<p><a href="../../">← Giáo trình 100 bài</a></p>
+<main>
+<h1>Studio CVNSS4.0</h1>
+<p>Thử dữ liệu riêng ở các bài có ô nhập liệu. Bài 6, 7, 8, 12 cần tệp chuyển đổi 5.0.0-audit-safe. Tệp được kiểm tra SHA-256 và chỉ mở trong trình duyệt.</p>
+<p class="small">Studio ưu tiên WebR cục bộ, sau đó tải WebR 0.6.0 từ r-wasm.org. <a href="?local">Chỉ dùng bản cục bộ</a></p>
+<label for="converter">Tệp chuyển đổi riêng (.js)</label><input type="file" id="converter" accept=".js">
+<p id="status" role="status">Chưa khởi tạo R</p>
+<label for="case">Bài toán tiếng Việt</label><select id="case"></select>
+<p><a href="../../" id="lesson">Mở lời giải và sửa mã R</a></p>
+<label for="input">Dữ liệu</label><textarea id="input"></textarea>
+<p><button class="primary" id="run" disabled>Chạy bằng R</button> <button class="secondary" id="save" disabled>Xuất JSON</button></p>
+<pre id="out" aria-live="polite"></pre>
+<a href="https://github.com/xulytiengviet/R-Trit/tree/main/r-trit">Tài liệu kỹ thuật</a>
+</main>
+<script type="module" src="studio.mjs"></script>
+</body></html>

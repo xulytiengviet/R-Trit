@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="100 bài thực hành R có lời giải và mã chạy ngay trong trình duyệt. Học CVNSS4.0, trit, tách từ, POS, NER, Word2Vec, nhận dạng và tổng hợp tiếng Việt.">
+  <meta name="theme-color" content="#103b3e">
+  <title>R-Trit · 100 bài thực hành xử lý tiếng Việt với R</title>
+  <link rel="stylesheet" href="./r-trit/hoc/style.css">
+  <link rel="icon" href="./r-trit/hoc/mark.svg">
+</head>
+<body>
+<a class="skip" href="#lesson">Đến nội dung bài</a>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="./"><img src="./r-trit/hoc/mark.svg" width="36" height="36" alt="">R-Trit</a>
+    <nav aria-label="Điều hướng chính">
+      <a href="#muc-luc" class="navbook">Giáo trình</a>
+      <a id="studio" href="./r-trit/studio/">Studio CVNSS4.0 <i data-icon="external"></i></a>
+      <button id="guide">Hướng dẫn</button>
+      <a class="git" href="https://github.com/xulytiengviet/R-Trit" title="Mã nguồn trên GitHub">GitHub <i data-icon="external"></i></a>
+    </nav>
+    <div class="downloads"><a class="pdf secondary" href="./r-trit/hoc/100-bai.pdf" download="R-Trit-100-bai.pdf" title="Tải giáo trình 100 trang A4"><i data-icon="book"></i>PDF</a>
+    <a class="download secondary" download="100-bai.R" href="./r-trit/hoc/100-bai.R"><i data-icon="down"></i>Tải 100 bài R</a></div>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap banner">
+    <div>
+      <p class="eyebrow"><span class="dash"></span>100 bài thực hành <b>·</b> 10 chương</p>
+      <h1>Xử lý tiếng Việt với R</h1>
+      <p class="summary">Từ ký hiệu CVNSS4.0 và trit đến xử lý ngôn ngữ, giọng nói và bảo mật.</p>
+    </div>
+    <a class="diagram" href="#bai-040" aria-label="Xem bài 40. Từ tiếng đến tizb và 12 trit">
+      <svg id="trits" viewBox="0 0 400 130" aria-hidden="true"></svg>
+    </a>
+  </div>
+</section>
+<noscript>Bật JavaScript để dùng mục lục. Bạn vẫn có thể tải 100-bai.R ở đầu trang và mở bằng RStudio.</noscript>
+<div id="loading" role="status" class="wrap">Đang mở giáo trình…</div>
+<div class="wrap grid" id="course" hidden>
+  <aside id="muc-luc">
+    <button id="drawer" aria-controls="directory" aria-expanded="false"><i data-icon="book"></i>Mục lục và tìm bài <i data-icon="chevron"></i></button>
+    <div id="directory">
+      <div class="row asideTitle"><h2>Mục lục</h2><span id="counter" title="Tiến độ trên thiết bị này"></span></div>
+      <progress max="100" value="0" id="progress" aria-label="Số bài đã học"></progress>
+      <div class="search"><i data-icon="search"></i><input type="search" id="query" aria-label="Tìm theo tên, số bài hoặc từ khóa" placeholder="Tìm bài, ví dụ NER, tách từ…"></div>
+      <div class="filters">
+        <select id="level" aria-label="Lọc độ khó">
+          <option value="0">Mọi mức độ</option><option value="1">Cơ bản</option>
+          <option value="2">Ứng dụng</option><option value="3">Nâng cao</option>
+        </select>
+        <select id="state" aria-label="Lọc tiến độ">
+          <option value="all">Tất cả bài</option><option value="todo">Chưa học</option><option value="done">Đã học</option><option value="audio">Có âm thanh</option>
+        </select>
+      </div>
+      <div id="matchrow" hidden><span id="matches" role="status"></span><button id="clear">Bỏ lọc</button></div>
+      <nav id="chapters" aria-label="Danh sách bài"></nav>
+    </div>
+  </aside>
+  <main id="lesson" tabindex="-1">
+    <div class="row meta">
+      <span id="crumb"></span>
+      <div class="tools">
+        <button id="copylink" title="Sao chép liên kết bài" aria-label="Sao chép liên kết bài"><i data-icon="link"></i></button>
+        <button id="print" title="In bài học" aria-label="In bài học"><i data-icon="print"></i></button>
+        <button id="done" aria-pressed="false"><i data-icon="done"></i><span>Đánh dấu đã học</span></button>
+      </div>
+    </div>
+    <div class="tags"><span id="number"></span><span id="difficulty"></span><span id="audioTag" hidden>Nghe thử</span></div>
+    <h2 id="title"></h2>
+    <p id="question"></p>
+    <div class="row reveal"><h3>Lời giải từng bước</h3><button id="hide" aria-expanded="true" aria-controls="solution">Ẩn lời giải</button></div>
+    <div id="solution">
+      <ol id="steps"></ol>
+      <div class="editor">
+        <div class="toolbar">
+          <div class="language"><span>R</span><strong id="filename"></strong></div>
+          <button id="reset" title="Khôi phục mã mẫu" aria-label="Khôi phục mã mẫu"><i data-icon="reset"></i></button>
+          <button id="copy" title="Sao chép mã" aria-label="Sao chép mã"><i data-icon="copy"></i></button>
+          <button id="single" title="Tải mã bài này" aria-label="Tải mã bài này"><i data-icon="down"></i></button>
+          <button id="run" class="primary" title="Chạy bằng R (Ctrl + Enter)"><i data-icon="play"></i><span>Chạy mã</span></button>
+        </div>
+        <div class="codearea">
+          <pre id="lines" aria-hidden="true"></pre>
+          <textarea id="code" aria-label="Mã R có thể chỉnh sửa" wrap="off" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
+        </div>
+        <div class="row editorFoot"><span id="hint">Sửa mã và nhấn Ctrl + Enter để chạy</span><span id="engine">WebR 0.6.0</span></div>
+      </div>
+      <p class="small" id="status" role="status"></p>
+      <div id="live" hidden>
+        <div class="row"><h3>Kết quả vừa chạy</h3><button id="stop" hidden>Dừng</button></div>
+        <pre id="output" aria-live="polite"></pre>
+        <div id="sound" hidden>
+          <canvas id="wave" height="80" width="1000" aria-label="Dạng sóng theo thời gian"></canvas>
+          <div class="row"><audio id="player" controls preload="metadata"></audio><a id="wav" download>Tải WAV</a></div>
+        </div>
+      </div>
+      <details open id="sample">
+        <summary>Kết quả mẫu <small>R 4.5.0</small></summary>
+        <pre id="expected"></pre>
+      </details>
+      <h3>Đọc kết quả</h3>
+      <p id="note"></p>
+      <div class="exercise"><h3>Tự luyện</h3><p id="exercise"></p></div>
+      <div class="sources"><h3>Đọc thêm</h3><div id="links"></div><p class="small" id="provenance"></p></div>
+    </div>
+    <div class="row pager"><a id="prev" class="secondary"></a><a id="next" class="primary"></a></div>
+  </main>
+</div>
+<footer><div class="wrap row"><span>R-Trit · Long Ngo · Dự án xử lý tiếng Việt</span><a href="https://github.com/keon/awesome-nlp">Tham khảo awesome-nlp</a></div></footer>
+<dialog id="help">
+  <form method="dialog"><button aria-label="Đóng" class="close">×</button></form>
+  <h2>Học với R-Trit</h2>
+  <p><strong>Chọn bài.</strong> Tìm số bài hoặc từ khóa có dấu hay không dấu. Nhấn “Ẩn lời giải” để tự làm. Tiến độ được lưu trên trình duyệt này khi bạn đánh dấu đã học.</p>
+  <p><strong>Chạy mã.</strong> Lần đầu cần mạng để tải WebR 0.6.0 từ r-wasm.org. Mã chạy trên máy của bạn. Chỉ chạy mã đã hiểu, không nhập dữ liệu riêng tư. Khi đổi dữ liệu hãy xem lại điều kiện <code>stopifnot</code> cuối bài vì nó kiểm tra ví dụ gốc.</p>
+  <p><strong>Nghe thử.</strong> Lọc “Có âm thanh” rồi chạy mã để nghe và tải dạng sóng do R tính. Các âm thử minh họa tín hiệu và cao độ, không phải giọng nói của người thật.</p>
+  <p><strong>Học ngoại tuyến.</strong> Tải 100-bai.R, dùng R từ 4.5 với UTF-8. Trong RStudio, mở tệp và chọn Source rồi gọi hàm theo số bài.</p>
+  <pre>source("100-bai.R", encoding="UTF-8")
+rt_lab(42)</pre>
+  <p>Trong cửa sổ dòng lệnh, chạy một bài hoặc toàn bộ giáo trình.</p>
+  <pre>Rscript --vanilla 100-bai.R 42
+Rscript --vanilla 100-bai.R all</pre>
+  <p><strong>CVNSS4.0.</strong> Bài học dùng bảng con đã kiểm tra. Để đổi văn bản khác, chọn tệp converter 5.0.0-audit-safe trong Studio. Một số mã có nhiều cách đọc.</p>
+  <p><strong>Phạm vi.</strong> Dữ liệu nhỏ dùng để học và kiểm tra thuật toán. Các kết quả minh họa không đại diện cho chất lượng mô hình trên ngữ liệu thật.</p>
+  <p><a href="https://github.com/xulytiengviet/R-Trit/tree/main/r-trit">Tài liệu, nguồn và cách tái lập</a></p>
+  <a class="secondary" href="./r-trit/hoc/100-bai.pdf" download="R-Trit-100-bai.pdf">Tải giáo trình PDF</a> <button class="primary" id="printall"><i data-icon="print"></i>In toàn bộ 100 bài</button>
+</dialog>
+<div id="papers"></div>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="./r-trit/hoc/app.mjs"></script>
+</body>
+</html>

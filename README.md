@@ -1,3 +1,20 @@
+# R-Trit · 100 bài thực hành xử lý tiếng Việt với R
+
+**Long Ngo** · [Mở giáo trình](https://xulytiengviet.github.io/R-Trit/) · [PDF 100 trang](https://xulytiengviet.github.io/R-Trit/r-trit/hoc/100-bai.pdf) · [Mã R trọn bộ](r-trit/hoc/100-bai.R) · [Studio CVNSS4.0](https://xulytiengviet.github.io/R-Trit/r-trit/studio/)
+
+Mỗi bài gồm đề bài, lời giải từng bước, mã R độc lập, điều kiện tự kiểm tra, kết quả mẫu, giải thích và câu tự luyện. Thử [tách từ mơ hồ](https://xulytiengviet.github.io/R-Trit/#bai-044), [huấn luyện Skip-gram](https://xulytiengviet.github.io/R-Trit/#bai-068) hoặc [nghe tín hiệu sau lượng tử hóa trit](https://xulytiengviet.github.io/R-Trit/#bai-076).
+
+Dùng R từ 4.5 với UTF-8, không cần cài gói ngoài để học 100 bài. Sau khi tải tệp, mở thư mục chứa tệp và chạy trong R.
+
+~~~r
+source("100-bai.R", encoding = "UTF-8")
+rt_lab(42)
+~~~
+
+[Xem lộ trình 10 chương, tài liệu và cách kiểm tra](r-trit/README.md). Các cặp mã mẫu được đối chiếu với CVNSS4.0 5.0.0-audit-safe. Tệp chuyển đổi riêng không đi kèm. Phần bên dưới giữ tài liệu gốc của dự án webR.
+
+---
+
 [![Build, test and deploy webR](https://github.com/r-wasm/webr/actions/workflows/deploy.yml/badge.svg)](https://github.com/r-wasm/webr/actions/workflows/deploy.yml) [![codecov](https://codecov.io/gh/r-wasm/webr/branch/main/graph/badge.svg)](https://codecov.io/gh/r-wasm/webr)
 
 # WebR - R in the Browser
@@ -83,8 +100,3 @@ At the time of writing the version of R used as the base for webR does not build
 ### Using Dragonegg (Optional)
 
 If you intend to build webR using Dragonegg to handle Fortran sources, older versions of the `gcc`/`gfortran` toolchain are required than what is provided by modern operating system repositories. The docker file `tools/dragonegg/Dockerfile` can be used to setup the required C/C++/Fortran toolchain and development environment for compiling webR with Dragonegg.
-
-
-## R-Trit — Vietnamese Scientific Computing v1.0 RC
-
-[30 Vietnamese R labs, Native JSON bridge, WebR Studio, B27/KiFa integrations and LLM/LLS evaluation](r-trit/README.md). Additive layer; upstream WebR remains intact. Private CVNSS4.0 converter is not distributed. Stable release requires acceptance gates in the linked documentation.

@@ -1,14 +1,14 @@
 {
   "schema": "r-trit/1",
-  "version": "1.0.0-rc.1",
+  "version": "1.1.0-rc.1",
   "converter": {
     "sha256": "8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708",
     "redistribution": false
   },
   "ecosystem": "https://github.com/xulytiengviet/TinyKk/blob/322d3dea0b97df5a0da448cdecf4a9a5ebca7b6c/specs/unified-ecosystem.v1.json",
   "request": {
-    "id": "integer 1..30",
-    "text": "UTF-8 <=8192 bytes"
+    "id": "integer 1..100",
+    "text": "UTF-8 <=8192 bytes for cases 1..30, empty string for fixed lessons 31..100"
   },
   "response": "r-trit.result/1",
   "revisions": {
@@ -18,14 +18,15 @@
     "Student": "837ef5341e7a2d3f28835ab7cd8d1edeceb518b6",
     "Tokenizer": "636eadc6cbb74d6359ae5061d91d53e74481564b",
     "ViOS": "72d0007e2a7d09f8e581df266c306daec540b757",
-    "TriNet": "32163f19a5e5bd0cec27f4db77d1449fd1a2a7fb"
+    "TriNet": "32163f19a5e5bd0cec27f4db77d1449fd1a2a7fb",
+    "B27-G2P": "41c727e6f26df0cf50de259ace1e0553fe2646f5"
   },
   "status": {
     "converter": "locally tested separately",
-    "kifa_b27": "CLI adapters; not executed",
+    "kifa_b27": "CLI sample outputs checked for lessons 98 and 99. See hoc/verify-ecosystem.mjs.",
     "Vcorplus": "local shard reader; not executed",
     "Student_Tokenizer_TriNet_ViOS": "interchange contract only",
-    "webR": "local runtime provisioning; not executed"
+    "webR": "WebR 0.6.0 (R 4.6.0) • 100 standalone teaching examples"
   },
   "policy": "No shared token IDs or weight packing assumed. Keep exact CQN, canonical output distinct. LLS interpreted as small specialist model; not a model checkpoint."
 }

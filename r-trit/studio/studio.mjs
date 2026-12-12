@@ -1,3 +1,4 @@
+import {startR} from '../hoc/runtime.mjs';
 const $=id=>document.getElementById(id);
 const HASH='8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708';
 let c=null,webR=null,cases=[],last=null;
@@ -14,9 +15,16 @@ $('converter').onchange=async()=>{
  $('status').textContent='Converter hợp lệ; R '+(webR?'sẵn sàng':'chưa sẵn sàng');
  }catch(e){$('status').textContent=e.message;}
 };
-$('case').onchange=()=>{$('input').value=cases[Number($('case').value)-1].input;};
+$('case').onchange=()=>{
+ const item=cases[Number($('case').value)-1];
+ $('input').value=item.input;
+ $('input').disabled=!!item.fixed;
+ $('input').placeholder=item.fixed?'Bài dùng dữ liệu có sẵn. Mở lời giải để sửa mã R.':'';
+ $('lesson').href='../../'+location.search+'#bai-'+String(item.id).padStart(3,'0');
+ $('out').textContent=''; $('save').disabled=true; last=null;
+};
 $('run').onclick=async()=>{
- $('run').disabled=true;$('save').disabled=true;last=null;
+ $('run').disabled=true;$('case').disabled=true;$('save').disabled=true;last=null;
  try{
  const id=Number($('case').value),item=cases[id-1],text=$('input').value;
  if(new TextEncoder().encode(text).length>8192||text.includes('\0'))throw Error('Input quá lớn hoặc NUL');
@@ -26,15 +34,19 @@ $('run').onclick=async()=>{
  const cv=candidates.length?'c('+candidates.map(rstr).join(',')+')':'character()';
  const obj=await webR.evalR('paste(capture.output(dput(rt_case('+id+','+rstr(text)+','+rstr(encoded)+','+rstr(decoded)+','+cv+','+(item.converter?'TRUE':'FALSE')+'))),collapse="\\n")');
  try{const j=await obj.toJs();last={schema:'r-trit.browser-result/1',id,input:text,converter_sha256:item.converter?HASH:null,backend:'WebR',result_r:j.values.join('\n')};$('out').textContent=last.result_r;$('save').disabled=false;}finally{await webR.destroy(obj);}
- }catch(e){$('out').textContent=e.message;}finally{$('run').disabled=false;}
+ }catch(e){$('out').textContent=e.message;}finally{$('run').disabled=false;$('case').disabled=false;}
 };
 $('save').onclick=()=>{if(!last)return;const u=URL.createObjectURL(new Blob([JSON.stringify(last,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='r-trit-result.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
 try{
  cases=await (await fetchOK('../cases.json')).json();
  for(const x of cases){const o=document.createElement('option');o.value=x.id;o.textContent=x.id+'. '+x.title;$('case').append(o);}
+ const requested=Number(location.hash.slice(1));
+ if(cases.some(x=>x.id===requested))$('case').value=String(requested);
  $('case').onchange();
- const {WebR}=await import('./runtime/webr.mjs');
- webR=new WebR({baseUrl:new URL('./runtime/',location.href).href});
- await webR.init();await webR.evalRVoid(await (await fetchOK('../core.R')).text());await webR.evalRVoid('rt_selftest()');
- $('status').textContent='R sẵn sàng; self-test đạt';$('run').disabled=false;
-}catch(e){webR=null;$('status').textContent='Không khởi tạo được R: '+e.message+'. Xem README để cài runtime.';}
+ $('status').textContent='Đang khởi tạo WebR…';
+ webR=await startR(true);
+ const src=await (await fetchOK('../hoc/100-bai.R')).text();
+ await webR.evalRVoid(src.split('if (sys.nframe()')[0]);
+ await webR.evalRVoid(await (await fetchOK('../core.R')).text());await webR.evalRVoid('rt_selftest()');
+ $('status').textContent='R sẵn sàng · Đã qua kiểm tra';$('run').disabled=false;
+}catch(e){webR=null;$('status').textContent='Không khởi tạo được R. '+e.message+'. Xem README để cài runtime.';}

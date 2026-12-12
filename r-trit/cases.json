@@ -178,5 +178,495 @@
     "title": "So sánh độ trễ LLM/LLS (giả lập)",
     "input": "",
     "converter": false
+  },
+  {
+    "id": 31,
+    "title": "Một chữ, hai cách biểu diễn Unicode",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 32,
+    "title": "Bỏ dấu có kiểm soát và đếm trùng",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 33,
+    "title": "Phân biệt dấu thanh với dấu chữ",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 34,
+    "title": "Chuẩn hóa vị trí dấu và giữ bản gốc",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 35,
+    "title": "Mã UTF-8 sang HEX và trở lại",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 36,
+    "title": "Kiểm kê năm mã ngắn bị trùng",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 37,
+    "title": "Phục hồi có chọn lọc cho mã ed",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 38,
+    "title": "Hoán vị trit và phép nghịch đảo",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 39,
+    "title": "Đóng gói năm trit trong một byte",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 40,
+    "title": "Từ mã CVSS đến tín hiệu tam phân",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 41,
+    "title": "Tách câu có viết tắt và số thập phân",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 42,
+    "title": "Tách từ bằng khớp dài nhất",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 43,
+    "title": "Liệt kê các cách tách từ mơ hồ",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 44,
+    "title": "Tách từ tối ưu bằng quy hoạch động",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 45,
+    "title": "Chấm ranh giới phân đoạn bằng F1",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 46,
+    "title": "Gán nhãn B, M, E, S cho từng tiếng",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 47,
+    "title": "Khôi phục dấu bằng ngữ cảnh bên trái",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 48,
+    "title": "Sửa lỗi chính tả bằng khoảng cách và tần suất",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 49,
+    "title": "Một vòng học từ con bằng BPE",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 50,
+    "title": "Đối chiếu bộ tách từ trên cùng câu",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 51,
+    "title": "POS tagging bằng từ điển và nhãn dự phòng",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 52,
+    "title": "Phân biệt danh từ và động từ theo ngữ cảnh",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 53,
+    "title": "Giải mã POS bằng mô hình Markov ẩn",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 54,
+    "title": "Đọc ma trận nhầm lẫn từ loại",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 55,
+    "title": "Đọc quan hệ phụ thuộc từ CoNLL-U",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 56,
+    "title": "Nhận dạng thực thể bằng danh mục địa danh",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 57,
+    "title": "Bắt lỗi chuỗi nhãn BIO trong NER",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 58,
+    "title": "F1 thực thể khớp chính xác",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 59,
+    "title": "Trích quan hệ người và nơi làm việc",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 60,
+    "title": "Độ nhất trí giữa hai người gán nhãn",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 61,
+    "title": "TF-IDF cho tìm kiếm học liệu",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 62,
+    "title": "Ma trận đồng xuất hiện theo cửa sổ",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 63,
+    "title": "PPMI và liên kết giữa các từ",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 64,
+    "title": "Word embeddings từ phân rã SVD",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 65,
+    "title": "Word2Vec · cặp học Skip-gram",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 66,
+    "title": "Word2Vec · một bước negative sampling",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 67,
+    "title": "Word2Vec · CBOW dự đoán từ ở giữa",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 68,
+    "title": "Huấn luyện Skip-gram trên kho nhỏ",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 69,
+    "title": "Tìm láng giềng trong không gian embedding",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 70,
+    "title": "Phân loại cảm xúc với Naive Bayes",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 71,
+    "title": "Chia tín hiệu thành khung 25 ms",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 72,
+    "title": "Phát hiện đoạn có tiếng bằng RMS",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 73,
+    "title": "Tốc độ đổi dấu của tín hiệu",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 74,
+    "title": "Đỉnh phổ bằng biến đổi Fourier nhanh",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 75,
+    "title": "Ước lượng F0 bằng tự tương quan",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 76,
+    "title": "Lượng tử hóa âm thanh thành trit",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 77,
+    "title": "Nhận dạng từ khóa bằng DTW",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 78,
+    "title": "Giải mã tham lam CTC cho ASR",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 79,
+    "title": "WER trên từ ghép tiếng Việt",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 80,
+    "title": "Đo tốc độ STT bằng real-time factor",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 81,
+    "title": "Chuẩn hóa số trước khi đọc thành lời",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 82,
+    "title": "Từ CVSS sang âm vị B27-G2P",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 83,
+    "title": "Độ phủ âm vị và cách xử lý mã lạ",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 84,
+    "title": "Lập lịch âm tiết và khoảng nghỉ",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 85,
+    "title": "Tạo đường cao độ lên và xuống",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 86,
+    "title": "Tổng hợp âm hữu thanh bằng họa âm",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 87,
+    "title": "Nối hai đoạn âm bằng crossfade",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 88,
+    "title": "Phát hiện âm thanh bị cắt đỉnh",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 89,
+    "title": "Đánh giá cao độ trên các khung hữu thanh",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 90,
+    "title": "Thử nghe ghép cặp và điểm MOS",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 91,
+    "title": "Che thông tin liên hệ trong câu tiếng Việt",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 92,
+    "title": "Giảm dữ liệu lưu trong nhật ký STT",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 93,
+    "title": "Kiểm tra toàn vẹn dữ liệu bằng SHA-256",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 94,
+    "title": "Phân biệt xác thực HMAC và đổi mã",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 95,
+    "title": "Rà soát nhóm hiếm trước khi chia sẻ ngữ liệu",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 96,
+    "title": "Phát hiện rò rỉ giữa tập học và kiểm thử",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 97,
+    "title": "Bootstrap ghép cặp cho hai hệ ASR",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 98,
+    "title": "Đo chi phí đóng gói B27 thực tế",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 99,
+    "title": "Chấm gợi ý KiFa bằng top-k và MRR",
+    "input": "",
+    "converter": false,
+    "fixed": true
+  },
+  {
+    "id": 100,
+    "title": "Đồ án · từ Quốc ngữ qua trit rồi phục hồi",
+    "input": "",
+    "converter": false,
+    "fixed": true
   }
 ]
